@@ -82,5 +82,6 @@
     "check:lockfile": "node scripts/check-lockfile-drift.mjs",
     "test:watch": "vitest",
     "verify:package": "node scripts/verify-package.mjs"
-  }
+  },
+  "icon": "icon.png"
 }
