@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "文献收割",
+    "description": "多源文献收割：OpenAlex / Crossref / arXiv / Europe PMC 一次检索，Unpaywall 解析开放获取，报告充分性缺口，并把本轮运行写成 REP 证据记录。"
+  }
+}
