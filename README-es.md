@@ -11,7 +11,7 @@
 
 *OpenAlex + Crossref + arXiv + Europe PMC en una sola llamada, Unpaywall para enlaces OA, cuota + cobertura de subtemas con gaps explícitos, y un bucle de recolección acotado cuyo registro de ejecución aterriza en REP. Sin LLM en el bucle, sin scraping, sin saltarse paywalls.*
 
-Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 

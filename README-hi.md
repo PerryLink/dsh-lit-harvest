@@ -11,7 +11,7 @@
 
 *OpenAlex + Crossref + arXiv + Europe PMC एक ही कॉल में, OA links के लिए Unpaywall, स्पष्ट gaps के साथ quota + subtopic coverage, और एक सीमित harvest loop जिसका run record REP में जाता है। loop में कोई LLM नहीं, कोई scraping नहीं, paywall bypass नहीं।*
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
