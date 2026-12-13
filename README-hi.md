@@ -120,7 +120,7 @@ run id `sha256(topic, subtopics, queries, paper identifiers)[:16]` है, इ�
 
 ## डेवलपमेंट
 
-![dsh-lit-harvest टेस्ट सूट: 6 टेस्ट फ़ाइलों की असली रन — 4 sufficiency टेस्ट, 3 package टेस्ट, 3 merge/dedupe टेस्ट, 6 runtime टेस्ट, 5 provider टेस्ट और mount contract सभी पास](docs/assets/dsh-lit-harvest-demo.gif)
+![dsh-lit-harvest टेस्ट सूट: 6 टेस्ट फ़ाइलों की इलस्ट्रेटिव मॉकअप — 4 sufficiency टेस्ट, 3 package टेस्ट, 3 merge/dedupe टेस्ट, 6 runtime टेस्ट, 5 provider टेस्ट और mount contract सभी पास](docs/assets/dsh-lit-harvest-demo.gif)
 
 *एनिमेटेड: 2026-11-21 की असली `pnpm test` output (6 टेस्ट फ़ाइलें, 22 टेस्ट, scripted HTTP — कोई नेटवर्क नहीं)। इस plugin का CLI नहीं है, इसलिए उसका अपना suite ही वह रन है — चार स्रोत parse हुए, एक DOI merge हुआ, gaps और run record।*
 

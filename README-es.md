@@ -120,7 +120,7 @@ El run id es `sha256(topic, subtopics, queries, paper identifiers)[:16]`, así q
 
 ## Desarrollo
 
-![Suite de pruebas de dsh-lit-harvest: una ejecución real de los 6 archivos de prueba — 4 pruebas de suficiencia, 3 de paquete, 3 de fusión/dedupe, 6 de runtime, 5 de proveedores y el contrato de montaje pasan](docs/assets/dsh-lit-harvest-demo.gif)
+![Suite de pruebas de dsh-lit-harvest: una mockup ilustrativo (salida real renderizada) de los 6 archivos de prueba — 4 pruebas de suficiencia, 3 de paquete, 3 de fusión/dedupe, 6 de runtime, 5 de proveedores y el contrato de montaje pasan](docs/assets/dsh-lit-harvest-demo.gif)
 
 *Animado: la salida real de `pnpm test` el 2026-11-21 (6 archivos de prueba, 22 pruebas, HTTP con guion — sin red). El plugin no tiene CLI, así que su propia suite es la ejecución — cuatro orígenes parseados, un DOI fusionado, gaps y el registro de ejecución.*
 
