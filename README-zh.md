@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-lit-harvest-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-lit-harvest/main/docs/assets/dsh-lit-harvest-hero-zh-light.webp" width="100%" alt="dsh-lit-harvest 配图：fixture 里的同一个 DOI 在四个脚本化源中命中 —— sources[] 合并 openalex、crossref、arxiv 与 europepmc 为一条记录，3 条 OA pdf 链接取并集，citedBy 从 12 抬到 15；右侧是充分性检查的 gaps[] fracture 与它的下一轮 query">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-lit-harvest/main/docs/assets/dsh-lit-harvest-tool-card-2026-12-13.png" width="100%" alt="dsh-lit-harvest 真实工具结果卡片：DeepSeek Harness Web UI 中 lit_sufficiency 工具调用展开后的输入参数与工具真实返回的证据充分性报告（insufficient：core 1/2、total 1/4；缺口为 damage mechanisms 与 repair methods，并给出下一轮查询；同一轮 lit_search 把 OpenAlex、Crossref、arXiv、Europe PMC 看到的同一 DOI 合并成一条记录）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>lit_sufficiency</code> 工具结果的真实渲染——输入为仓内 `test/helpers.ts` 的四个源脚本化夹具（OpenAlex / Crossref / arXiv / Europe PMC），输出是工具真实返回的证据充分性报告（insufficient：core 1/2、total 1/4；缺口为 damage mechanisms 与 repair methods，并给出下一轮查询；同一轮 lit_search 把 OpenAlex、Crossref、arXiv、Europe PMC 看到的同一 DOI 合并成一条记录）。会话由真实工具输出构造成 fixture 再交给宿主读取并渲染，非示意图。</sub>
 
 # dsh-lit-harvest
 
@@ -40,6 +39,8 @@
 </picture>
 
 *结构：检索 → 合并 → 判定；`sufficiency` 与运行记录是两条输出，`lit_harvest_run` 会一直循环到配额与子主题覆盖都满足，或到达 `maxRounds`。图内只有工具名与字段名，五语共用同一张结构图。*
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-lit-harvest-tool-card-2026-12-13.png`：`lit_sufficiency` 在仓内 `test/helpers.ts` 的四个源脚本化夹具（OpenAlex / Crossref / arXiv / Europe PMC）上真实运行（本地执行 `tool.execute()` + `tool.output.render()`；输入与 provider 回答取自仓内测试夹具或内置资源，构造说明记在同目录 `capture.json`），其输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH dsh-v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用，均为示意图。
 
 ## 数据源
 

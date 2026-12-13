@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-lit-harvest-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-lit-harvest/main/docs/assets/dsh-lit-harvest-hero-en-light.webp" width="100%" alt="dsh-lit-harvest: fixture का एक DOI चारों scripted स्रोतों में मिला — sources[] openalex, crossref, arxiv और europepmc एक ही record में merge, तीन OA pdf links का union, citedBy 12 से बढ़कर 15, और दाईं ओर sufficiency का gaps[] fracture उसकी अगली query के साथ">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-lit-harvest/main/docs/assets/dsh-lit-harvest-tool-card-2026-12-13.png" width="100%" alt="dsh-lit-harvest का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में lit_sufficiency कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और sufficiency रिपोर्ट (insufficient: core 1/2, total 1/4; gaps damage mechanisms और repair methods, साथ में अगली राउंड की deterministic queries; उसी टर्न का lit_search OpenAlex, Crossref, arXiv और Europe PMC द्वारा देखे गए एक ही DOI को एक record में merge करता है)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>lit_sufficiency</code> टूल-परिणाम का Web UI रेंडर — इनपुट रिपॉज़िटरी के `test/helpers.ts` में चारों स्रोतों के scripted fixtures (OpenAlex / Crossref / arXiv / Europe PMC) है और आउटपुट sufficiency रिपोर्ट (insufficient: core 1/2, total 1/4; gaps damage mechanisms और repair methods, साथ में अगली राउंड की deterministic queries; उसी टर्न का lit_search OpenAlex, Crossref, arXiv और Europe PMC द्वारा देखे गए एक ही DOI को एक record में merge करता है)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-lit-harvest
 
@@ -40,6 +39,8 @@
 </picture>
 
 *संरचना: search → merge → suffice; `sufficiency` और run record दो outputs हैं, और `lit_harvest_run` तब तक दोहराता है जब तक quota व subtopic coverage संतुष्ट न हों या `maxRounds` न पहुँच जाए। आरेख के भीतर के लेबल असली tool और field नाम हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए है।*
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-lit-harvest-tool-card-2026-12-13.png`: `lit_sufficiency` रिपॉज़िटरी के `test/helpers.ts` में चारों स्रोतों के scripted fixtures (OpenAlex / Crossref / arXiv / Europe PMC) पर वास्तव में चलाया गया (स्थानीय रूप से `tool.execute()` + `tool.output.render()`; इनपुट और provider उत्तर रिपॉज़िटरी के टेस्ट fixtures या बंडल संसाधनों से हैं, और इनपुट निर्माण पास के `capture.json` में दर्ज है); इसका आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH dsh-v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं और इलस्ट्रेटिव mockups ही हैं।
 
 ## डेटा स्रोत
 

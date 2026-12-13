@@ -1,0 +1,55 @@
+[
+  {
+    "path": "docs/assets/dsh-lit-harvest-hero-en-light.webp",
+    "kind": "hero",
+    "alt": "dsh-lit-harvest generated hero banner (English, light)",
+    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
+    "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-lit-harvest-hero-zh-light.webp",
+    "kind": "hero",
+    "alt": "dsh-lit-harvest generated hero banner (Chinese, light)",
+    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
+    "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-lit-harvest-demo.gif",
+    "kind": "demo",
+    "alt": "Animated dsh-lit-harvest terminal session",
+    "caption": "Illustrative mockup: generated demo frames retained for external links.",
+    "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-lit-harvest-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-lit-harvest real tool-result card: the lit_sufficiency call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine sufficiency report (insufficient: core 1/2, total 1/4; gaps damage mechanisms and repair methods, with the deterministic next-round queries; the same turn's lit_search merges the one DOI seen by OpenAlex, Crossref, arXiv and Europe PMC into a single record)",
+    "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>lit_sufficiency</code> tool result — the input is the repo's scripted provider fixtures in `test/helpers.ts` (OpenAlex / Crossref / arXiv / Europe PMC) and the output is the tool's genuine sufficiency report (insufficient: core 1/2, total 1/4; gaps damage mechanisms and repair methods, with the deterministic next-round queries; the same turn's lit_search merges the one DOI seen by OpenAlex, Crossref, arXiv and Europe PMC into a single record). The session is a fixture built from the real tool output and loaded by the host, not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T13:57:10.238Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-t/toolview-lit-harvest-20261213/session.v4.jsonl",
+    "session_id": "toolview-lit-harvest-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-t/scripts/capture-real.mjs <token-url-file> toolview-lit-harvest-20261213 lit_sufficiency docs/assets/dsh-lit-harvest-tool-card-2026-12-13.png capture-facts.json",
+    "input_construction": "Query/subtopics are constructed from the run intent; the four provider answers are the repo's own scripted test fixtures mirrored from test/helpers.ts (OPENALEX/CROSSREF/ARXIV/EUROPEPMC), no network. The sufficiency input reuses the merged paper returned by the real lit_search call. Both outputs are the tools' real render() text.",
+    "selectors": {
+      "tool_card": "[data-tool=\"lit_sufficiency\"]",
+      "card_state_ok": "[data-tool=\"lit_sufficiency\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity]",
+      "expand_card": "[data-tool=\"lit_sufficiency\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares 2 real tool calls (lit_search -> lit_sufficiency); the capture targets the single [data-tool=\"lit_sufficiency\"] card",
+      "card data-state == \"ok\" (data-variant \"others\")",
+      "card innerText contains \"lit_sufficiency\" and the real input (topic \"damage in synthetic material\", subtopics damage mechanisms / repair methods, minCore 2, minTotal 4)",
+      "output section is the tool's real render() text: \"lit_sufficiency: insufficient (core 1/2, total 1/4)\" plus gaps and next-round queries",
+      "the same fixture session carries the real lit_search output \"lit_search: 1 paper(s); sources openalex=1 crossref=1 arxiv=1 europepmc=1\"",
+      "input construction recorded: provider answers are the repo's scripted test fixtures in test/helpers.ts, no network",
+      "zero page errors; viewport 1440x900; PNG <= 400 KB"
+    ],
+    "image_sha256": "e993151c84b719518d3ff0968322351a38e87c6e68da1d7395885587ecf54b0e",
+    "image_bytes": 109396
+  }
+]

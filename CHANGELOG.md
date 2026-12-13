@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.10] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-lit-harvest-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool results are this plugin's genuine `lit_search` + `lit_sufficiency` output on the repo's scripted provider fixtures (OpenAlex / Crossref / arXiv / Europe PMC): one DOI seen by all four sources merges into one record, and the sufficiency report is insufficient with core 1/2, total 1/4, gaps damage mechanisms / repair methods and deterministic next-round queries. `capture.json` (new) and `screenshots.json` (new) record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256, plus how the input was constructed (scripted offline test fixtures; no network). `src/version.ts` bumped with `package.json`. Generated banner/flow/demo images stay in docs/assets as illustrative mockups. No code/API change.
+
 ## [0.1.9] - 2026-12-13
 
 ### Fixed

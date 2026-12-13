@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-lit-harvest-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-lit-harvest/main/docs/assets/dsh-lit-harvest-hero-en-light.webp" width="100%" alt="dsh-lit-harvest: um DOI de fixture encontrado nos quatro origens com script — sources[] openalex, crossref, arxiv e europepmc fundidos em um único registro, três links pdf de OA unidos, citedBy elevado de 12 para 15, e à direita o gaps[] fracture da suficiência com sua próxima query">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-lit-harvest/main/docs/assets/dsh-lit-harvest-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-lit-harvest: a chamada lit_sufficiency expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o relatório de suficiência (insufficient: core 1/2, total 1/4; lacunas damage mechanisms e repair methods, com as consultas determinísticas da ronda seguinte; o lit_search do mesmo turno funde num único registo o DOI visto por OpenAlex, Crossref, arXiv e Europe PMC)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>lit_sufficiency</code> — a entrada é os fixtures com script dos quatro fornecedores em `test/helpers.ts` do repositório (OpenAlex / Crossref / arXiv / Europe PMC) e a saída é relatório de suficiência (insufficient: core 1/2, total 1/4; lacunas damage mechanisms e repair methods, com as consultas determinísticas da ronda seguinte; o lit_search do mesmo turno funde num único registo o DOI visto por OpenAlex, Crossref, arXiv e Europe PMC). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-lit-harvest
 
@@ -40,6 +39,8 @@ Cada hit carrega sua origem, o id na origem, `fetchedAt` e a query que o encontr
 </picture>
 
 *Estrutura: busca → fusão → suficiência; `sufficiency` e o registro de execução são as duas saídas, e `lit_harvest_run` continua iterando até a cota e a cobertura de subtemas serem satisfeitas ou `maxRounds` ser atingido. Os rótulos dentro do diagrama são os nomes reais de ferramentas e campos, então a mesma imagem serve aos cinco idiomas.*
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-lit-harvest-tool-card-2026-12-13.png`: `lit_sufficiency` foi executada de verdade sobre os fixtures com script dos quatro fornecedores em `test/helpers.ts` do repositório (OpenAlex / Crossref / arXiv / Europe PMC) (execução local de `tool.execute()` + `tool.output.render()`; as entradas e respostas dos fornecedores vêm de fixtures do repositório ou recursos incluídos, e a construção da entrada está registada no `capture.json` ao lado); a sua saída foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH dsh-v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas e continuam a ser mockups ilustrativos.
 
 ## Fontes de dados
 
