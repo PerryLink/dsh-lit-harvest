@@ -5,6 +5,7 @@
 
 import { describe, expect, it } from 'vitest'
 import {
+  decodeEntities,
   searchArxiv,
   searchCrossref,
   searchEuropepmc,
@@ -27,6 +28,12 @@ function client() {
 }
 
 describe('providers', () => {
+  it('decodes XML entities once and leaves invalid numeric references intact', () => {
+    expect(decodeEntities('&amp;#39;')).toBe('&#39;')
+    expect(decodeEntities('&#x41;&#66;')).toBe('AB')
+    expect(decodeEntities('&#99999999;')).toBe('&#99999999;')
+  })
+
   it('parses OpenAlex and reconstructs the abstract', async () => {
     const [hit] = await searchOpenalex(client(), 'things', options)
     expect(hit?.source).toBe('openalex')

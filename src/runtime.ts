@@ -173,9 +173,13 @@ export class HarvestRuntime {
     oaOnly?: boolean
     sort?: 'relevance' | 'citations' | 'year'
   } = {}): Promise<SearchResult> {
+    const requestedMax = options.max ?? this.config.maxResults
+    const max = Number.isInteger(requestedMax) && requestedMax > 0
+      ? Math.min(requestedMax, this.config.maxResults)
+      : this.config.maxResults
     return searchAll(this.client, {
       query,
-      max: options.max ?? this.config.maxResults,
+      max,
       ...(options.sources === undefined ? {} : { sources: options.sources }),
       ...(options.yearFrom === undefined ? {} : { yearFrom: options.yearFrom }),
       ...(options.yearTo === undefined ? {} : { yearTo: options.yearTo }),
@@ -248,6 +252,10 @@ export class HarvestRuntime {
     const perRound = request.perRound ?? this.config.perRound
     const minCore = request.minCore ?? this.config.minCore
     const minTotal = request.minTotal ?? this.config.minTotal
+    if (!Number.isInteger(maxRounds) || maxRounds < 1) throw new TypeError('maxRounds must be a positive integer')
+    if (!Number.isInteger(perRound) || perRound < 1) throw new TypeError('perRound must be a positive integer')
+    if (!Number.isInteger(minCore) || minCore < 0) throw new TypeError('minCore must be a non-negative integer')
+    if (!Number.isInteger(minTotal) || minTotal < 0) throw new TypeError('minTotal must be a non-negative integer')
     const warnings: string[] = []
     if (this.config.mailto === undefined) warnings.push('config.mailto is unset: OpenAlex/Crossref polite-pool contact and Unpaywall lookups are unavailable')
 
@@ -351,7 +359,7 @@ export class HarvestRuntime {
           title: `Literature harvest: ${record.topic}`,
           sourceRef,
           snapshotIds: [capture.snapshot.snapshotId],
-          anchors: [],
+          anchors: [{ snapshotId: capture.snapshot.snapshotId, kind: 'record', value: 'field:runId' }],
           provenance: {
             plugin: 'dsh-lit-harvest',
             version: VERSION,

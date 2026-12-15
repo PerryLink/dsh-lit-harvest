@@ -74,14 +74,14 @@ describe('harvest', () => {
 
   it('registers one REP evidence item when the service is mounted', async () => {
     const captured: Array<{ bytes: unknown }> = []
-    const added: Array<{ snapshotIds: readonly string[] }> = []
+    const added: Array<{ snapshotIds: readonly string[]; anchors: readonly unknown[] }> = []
     const service: EvidencePort = {
       async capture(input) {
         captured.push({ bytes: input.bytes })
         return { snapshot: { snapshotId: 'snap-1' } as never }
       },
       async addEvidence(input) {
-        added.push({ snapshotIds: input.snapshotIds })
+        added.push({ snapshotIds: input.snapshotIds, anchors: input.anchors })
         return { evidence: { evidenceId: 'ev-1' } as never }
       },
     }
@@ -97,12 +97,29 @@ describe('harvest', () => {
     expect(outcome.persistence.evidenceId).toBe('ev-1')
     expect(captured).toHaveLength(1)
     expect(added[0]?.snapshotIds).toEqual(['snap-1'])
+    expect(added[0]?.anchors.length).toBeGreaterThan(0)
   })
 
   it('derives the same run id for the same search', async () => {
     const first = await runtime({ mailto: 'you@example.org' }).harvest({ topic: 'things', minCore: 1, minTotal: 1, maxRounds: 1, persist: false })
     const second = await runtime({ mailto: 'you@example.org' }).harvest({ topic: 'things', minCore: 1, minTotal: 1, maxRounds: 1, persist: false })
     expect(first.record.runId).toBe(second.record.runId)
+  })
+
+  it('caps an explicit search max at config.maxResults', async () => {
+    const scripted = scriptedClient(routes)
+    const capped = new HarvestRuntime({
+      config: resolveConfig({ root, maxResults: 5 }),
+      client: scripted.client,
+      now: () => AT,
+    })
+    await capped.search('things', { sources: ['openalex'], max: 1000 })
+    expect(scripted.calls[0]).toContain('per-page=5')
+  })
+
+  it('rejects non-positive harvest bounds instead of silently doing nothing', async () => {
+    await expect(runtime().harvest({ topic: 'things', maxRounds: 0, persist: false })).rejects.toThrow(/maxRounds/u)
+    await expect(runtime().harvest({ topic: 'things', perRound: 0, persist: false })).rejects.toThrow(/perRound/u)
   })
 })
 

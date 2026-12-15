@@ -87,14 +87,20 @@ const sleep = (ms: number): Promise<void> => new Promise(resolve => setTimeout(r
 export function createHttpClient(options: HttpClientOptions): HttpClient {
   const fetchImpl = options.fetchImpl ?? fetch
   const lastByHost = new Map<string, number>()
+  const hostQueues = new Map<string, Promise<void>>()
 
-  async function waitForHost(host: string): Promise<void> {
-    const last = lastByHost.get(host)
-    if (last !== undefined) {
-      const wait = last + options.minIntervalMs - Date.now()
-      if (wait > 0) await sleep(wait)
-    }
-    lastByHost.set(host, Date.now())
+  function waitForHost(host: string): Promise<void> {
+    const previous = hostQueues.get(host) ?? Promise.resolve()
+    const current = previous.catch(() => undefined).then(async () => {
+      const last = lastByHost.get(host)
+      if (last !== undefined) {
+        const wait = last + options.minIntervalMs - Date.now()
+        if (wait > 0) await sleep(wait)
+      }
+      lastByHost.set(host, Date.now())
+    })
+    hostQueues.set(host, current)
+    return current
   }
 
   async function once(url: URL, headers: Readonly<Record<string, string>>): Promise<HttpResponse> {

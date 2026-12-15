@@ -152,7 +152,11 @@ export async function searchAll(client: HttpClient, request: SearchRequest): Pro
     ...(request.mailto === undefined ? {} : { mailto: request.mailto }),
     now: request.now,
   }
-  const settled = await Promise.allSettled(sources.map(source => searchOne(client, source, request.query, options)))
+  const settled = await Promise.allSettled(sources.map(source =>
+    (DEFAULT_SOURCES as readonly string[]).includes(source)
+      ? searchOne(client, source, request.query, options)
+      : Promise.reject(new Error(`unknown source ${JSON.stringify(source)}; expected one of ${DEFAULT_SOURCES.join(', ')}`)),
+  ))
   const perSource: Partial<Record<SourceName, number>> = {}
   const errors: Array<{ source: SourceName; code: string; message: string }> = []
   const merged = new Map<string, MergedPaper>()

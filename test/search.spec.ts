@@ -45,4 +45,12 @@ describe('searchAll', () => {
     expect(result.papers).toHaveLength(1)
     expect(result.papers[0]?.oa).toBe(true)
   })
+
+  it('reports an unknown source as a per-source error instead of crashing', async () => {
+    const { client } = scriptedClient(routes)
+    const result = await searchAll(client, { query: 'things', sources: ['pubmed' as never], max: 10, now: () => AT })
+    expect(result.papers).toEqual([])
+    expect(result.errors).toHaveLength(1)
+    expect(result.errors[0]?.message).toContain('unknown source')
+  })
 })
