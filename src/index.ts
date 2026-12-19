@@ -51,6 +51,16 @@ export {
   makeLitSearchTool,
   makeLitSufficiencyTool,
 } from './tools.ts'
+export {
+  DEFAULT_OPENALEX_DAILY_BUDGET_USD,
+  deduplicateHarvestBatch,
+  evaluateOpenAlexBudgetGuard,
+} from './v2-harvest-dedup.ts'
+export type {
+  HarvestRecord,
+  OpenAlexQuotaDecision,
+  OpenAlexQuotaState,
+} from './v2-harvest-dedup.ts'
 
 /**
  * Mount the four tools.
