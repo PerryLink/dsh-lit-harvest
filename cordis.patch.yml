@@ -4,7 +4,7 @@
 # profile load loudly. Network access is limited to OpenAlex, Crossref, arXiv,
 # Europe PMC and Unpaywall over HTTPS, with explicit time and rate bounds.
 - insert:
-    - id: dsh-lit-harvest
+    - id: perrylink-lit-harvest
       name: dsh-lit-harvest
       config:
         # Master switch. On by default; `false` mounts no tools at all.

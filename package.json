@@ -1,7 +1,7 @@
 {
   "name": "dsh-lit-harvest",
   "version": "0.1.13",
-  "description": "Literature harvesting for DeepSeek Harness: deterministic multi-source search (OpenAlex, Crossref, arXiv, Europe PMC), open-access link resolution through Unpaywall, quota + subtopic sufficiency checks with explicit gaps, and a bounded harvest loop whose run record lands in REP. No LLM, no scraping, no CNKI bypass.",
+  "description": "Literature harvesting for DeepSeek Harness: deterministic search across OpenAlex, Crossref, arXiv and Europe PMC, Unpaywall OA resolution, quota/subtopic sufficiency checks with explicit gaps, and bounded REP run records. No LLM, no scraping, no CNKI bypass.",
   "author": "PerryLink contributors",
   "license": "Apache-2.0",
   "repository": {
@@ -55,8 +55,8 @@
     "unpaywall"
   ],
   "engines": {
-    "node": "^22.19.0 || >=24.9.0",
-    "dsh": ">=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0"
+    "node": ">=24.9.0 <25",
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0"
   },
   "packageManager": "pnpm@12.16.1",
   "peerDependencies": {
