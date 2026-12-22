@@ -19,7 +19,7 @@ for (const entry of ['lib', 'cordis.patch.yml']) {
 if (pkg.dsh?.bundle?.patch !== './cordis.patch.yml') fail('package.json#dsh.bundle.patch must point at cordis.patch.yml')
 if (Object.keys(pkg.dependencies ?? {}).length !== 0) fail('runtime dependencies must stay empty')
 const peers = pkg.peerDependencies ?? {}
-if (peers['@perrylink/dsh-research-core'] === undefined) fail('the REP core package must be declared as a peer')
+if (peers['dsh-research-core'] === undefined) fail('the REP core package must be declared as a peer')
 if (peers['@deepseek-ai/dsh-tools'] === undefined) fail('the tool registry must be declared as a peer')
 const patch = readFileSync(path.join(root, 'cordis.patch.yml'), 'utf8')
 for (const key of ['enabled', 'root', 'mailto', 'userAgent', 'timeoutMs', 'minIntervalMs', 'retries', 'maxResults', 'maxRounds', 'perRound', 'minCore', 'minTotal']) {

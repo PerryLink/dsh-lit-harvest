@@ -28,7 +28,7 @@ describe('package contract', () => {
     expect(pkg.files).toContain('cordis.patch.yml')
     expect(pkg.files).toContain('lib')
     expect(Object.keys(pkg.dependencies ?? {})).toHaveLength(0)
-    expect(pkg.peerDependencies?.['@perrylink/dsh-research-core']).toBeDefined()
+    expect(pkg.peerDependencies?.['dsh-research-core']).toBeDefined()
   })
 
   it('documents every config key used by the loader', async () => {

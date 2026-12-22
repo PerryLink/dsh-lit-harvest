@@ -19,7 +19,7 @@ import type {
   Evidence,
   Snapshot,
   SourceRef,
-} from '@perrylink/dsh-research-core'
+} from 'dsh-research-core'
 import type { ResolvedConfig, SourceName } from './config.ts'
 import { createHttpClient, type HttpClient } from './http.ts'
 import { searchAll, type MergedPaper, type SearchResult } from './search.ts'

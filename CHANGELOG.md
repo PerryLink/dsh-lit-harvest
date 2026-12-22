@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.1.15] - 2026-12-22
+
+- Migrate dependencies from scoped `@perrylink/dsh-research-core` / `@perrylink/dsh-claim-check` to bare `dsh-research-core` / `dsh-claim-verify`; update pinned dependency versions and lockfile.
+
 ## [0.1.14] - 2026-12-21
 
 - Maintenance release: sync the latest repository state, metadata and documentation.
