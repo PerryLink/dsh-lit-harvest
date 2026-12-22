@@ -1,6 +1,6 @@
 {
   "name": "dsh-lit-harvest",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "description": "Deterministic multi-source literature harvesting for DeepSeek Harness across OpenAlex, Crossref, arXiv, and Europe PMC, with Unpaywall open-access resolution, quota and subtopic sufficiency checks, explicit gap queries, and bounded REP v1 run records.",
   "author": "PerryLink contributors",
   "license": "Apache-2.0",
