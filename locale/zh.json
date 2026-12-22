@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "文献收割",
-    "description": "多源文献收割：OpenAlex / Crossref / arXiv / Europe PMC 一次检索，Unpaywall 解析开放获取，报告充分性缺口，并把本轮运行写成 REP 证据记录。"
+    "description": "面向 DeepSeek Harness 的确定性多源文献收割工具：聚合 OpenAlex、Crossref、arXiv 与 Europe PMC 检索与去重，结合 Unpaywall 解析开放获取链接，评估配额与子主题充分性缺口并写入 REP v1 运行记录。",
+    "detail": "提供 lit_search、lit_resolve_oa、lit_sufficiency 与 lit_harvest_run 四个工具，支持确定性多轮缺口补检与中英文词元覆盖统计。"
   }
 }

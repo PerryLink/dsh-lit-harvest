@@ -1,30 +1,9 @@
 [
   {
-    "path": "docs/assets/dsh-lit-harvest-hero-en-light.webp",
-    "kind": "hero",
-    "alt": "dsh-lit-harvest generated hero banner (English, light)",
-    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-lit-harvest-hero-zh-light.webp",
-    "kind": "hero",
-    "alt": "dsh-lit-harvest generated hero banner (Chinese, light)",
-    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-lit-harvest-demo.gif",
-    "kind": "demo",
-    "alt": "Animated dsh-lit-harvest terminal session",
-    "caption": "Illustrative mockup: generated demo frames retained for external links.",
-    "illustrative": true
-  },
-  {
     "path": "docs/assets/dsh-lit-harvest-tool-card-2026-12-13.png",
     "kind": "tool-result-card",
     "alt": "dsh-lit-harvest real tool-result card: the lit_sufficiency call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine sufficiency report (insufficient: core 1/2, total 1/4; gaps damage mechanisms and repair methods, with the deterministic next-round queries; the same turn's lit_search merges the one DOI seen by OpenAlex, Crossref, arXiv and Europe PMC into a single record)",
-    "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>lit_sufficiency</code> tool result — the input is the repo's scripted provider fixtures in `test/helpers.ts` (OpenAlex / Crossref / arXiv / Europe PMC) and the output is the tool's genuine sufficiency report (insufficient: core 1/2, total 1/4; gaps damage mechanisms and repair methods, with the deterministic next-round queries; the same turn's lit_search merges the one DOI seen by OpenAlex, Crossref, arXiv and Europe PMC into a single record). The session is a fixture built from the real tool output and loaded by the host, not a mockup.",
+    "caption": "Real screenshot (2026-12-13, DSH dsh-v0.3.0-rc.1): the Web UI rendering of the lit_sufficiency tool result built from the repo's scripted provider fixtures (OpenAlex / Crossref / arXiv / Europe PMC).",
     "real": true,
     "dsh_version": "dsh-v0.3.0-rc.1",
     "captured_at": "2026-12-13T13:57:10.238Z",

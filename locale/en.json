@@ -1,6 +1,7 @@
 {
   "meta": {
-    "title": "Literature Harvest",
-    "description": "Deterministic multi-source literature harvesting for DeepSeek Harness: OpenAlex, Crossref, arXiv and Europe PMC in one search, Unpaywall open-access resolution, sufficiency gaps, and a REP run record."
+    "title": "Literature Harvesting",
+    "description": "Deterministic multi-source literature harvesting across OpenAlex, Crossref, arXiv, and Europe PMC with Unpaywall open-access resolution, quota and subtopic sufficiency gap analysis, and REP v1 run records.",
+    "detail": "Provides lit_search, lit_resolve_oa, lit_sufficiency, and lit_harvest_run for reproducible multi-round gap-driven search and bilingual token coverage checks."
   }
 }
