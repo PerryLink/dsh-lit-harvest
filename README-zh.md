@@ -71,7 +71,7 @@ mailto: you@example.org
 ## 兼容性
 
 <!-- automd:compat -->
-DeepSeek Harness `>= 0.3.0-rc.4` · Node.js `>=24.9.0 <25` · 系统：Windows / macOS / Linux · 许可证：Apache-2.0
+DeepSeek Harness `>=0.4.0-alpha.1` · Node.js `>=24.9.0 <25` · 系统：Windows / macOS / Linux · 许可证：Apache-2.0
 <!-- automd:compat -->
 
 ## 扩展与进阶
