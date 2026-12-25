@@ -88,7 +88,7 @@ No. The run ID is computed deterministically from `sha256(topic, subtopics, quer
 
 ## Ecosystem & Interoperability
 
-`dsh-lit-harvest` integrates with `dsh-research-core`, `dsh-doc-anchor`, `dsh-sr-ledger`, `dsh-source-cnki`, and `dsh-retraction-watch`. See all 99 plugins in [docs/family.md](docs/family.md).
+`dsh-lit-harvest` integrates with `dsh-research-core`, `dsh-doc-anchor`, `dsh-sr-ledger`, `dsh-source-cnki`, and `dsh-retraction-watch`. See the live PerryLink plugin roster in [docs/family.md](docs/family.md).
 
 ## Development & License
 
