@@ -32,7 +32,7 @@ dsh plugin --profile <name> add dsh-lit-harvest
 mailto: you@example.org
 ```
 
-调用 `lit_search` 执行多源检索与去重，调用 `lit_resolve_oa` 解析开放获取链接，调用 `lit_sufficiency` 检查子主题覆盖缺口，或使用 `lit_harvest_run` 执行有界多轮补检。
+安装后在对话中直接试一句：`用 lit_search 在 OpenAlex 和 arXiv 检索“retrieval augmented generation”近期论文，再用 lit_sufficiency 检查子主题覆盖缺口`（解析开放获取链接用 `lit_resolve_oa`，多轮补检用 `lit_harvest_run`）。
 
 ## 核心能力
 

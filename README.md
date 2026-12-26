@@ -32,7 +32,7 @@ Configure a `mailto` contact address for polite-pool access and Unpaywall DOI lo
 mailto: you@example.org
 ```
 
-Call `lit_search` to query multiple registries, `lit_resolve_oa` to look up open-access PDFs, `lit_sufficiency` to inspect subtopic coverage gaps, or `lit_harvest_run` for a bounded multi-round harvest loop.
+Try a first prompt in chat: `Use lit_search to harvest recent papers on "retrieval augmented generation" across OpenAlex and arXiv, then check coverage gaps with lit_sufficiency` (use `lit_resolve_oa` for OA PDFs or `lit_harvest_run` for multi-round harvesting).
 
 ## Core Capabilities
 
