@@ -4,4 +4,4 @@
  */
 
 /** The package version. */
-export const VERSION = '0.1.17'
+export const VERSION = '0.1.18'
