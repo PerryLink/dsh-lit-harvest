@@ -10,6 +10,7 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import { Config, resolveConfig, type Config as ConfigShape } from './config.ts'
+import { createHttpClient } from './http.ts'
 import { HarvestRuntime, type EvidencePort } from './runtime.ts'
 import {
   makeLitHarvestRunTool,
@@ -75,7 +76,28 @@ export function apply(ctx: Context, config: ConfigShape): void {
     return
   }
   const service = ctx.get('researchEvidence') as EvidencePort | undefined
-  const runtime = new HarvestRuntime({ config: resolved, ...(service === undefined ? {} : { service }) })
+  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
+  const client = fiberSignal
+    ? createHttpClient({
+        timeoutMs: resolved.timeoutMs,
+        minIntervalMs: resolved.minIntervalMs,
+        retries: resolved.retries,
+        userAgent: resolved.userAgent,
+        fetchImpl: (input, init) => {
+          const signal = init?.signal
+            ? (typeof AbortSignal !== 'undefined' && typeof AbortSignal.any === 'function'
+                ? AbortSignal.any([init.signal, fiberSignal])
+                : fiberSignal)
+            : fiberSignal
+          return globalThis.fetch(input, { ...init, signal })
+        },
+      })
+    : undefined
+  const runtime = new HarvestRuntime({
+    config: resolved,
+    ...(client === undefined ? {} : { client }),
+    ...(service === undefined ? {} : { service }),
+  })
   if (service === undefined) {
     logger.info(`ctx.researchEvidence is not mounted; harvest runs fall back to files under ${resolved.root}`)
   }
