@@ -104,6 +104,7 @@ export function makeLitSearchTool(runtime: HarvestRuntime) {
         return [{ type: 'text', text: lines.join('\n') }]
       },
     },
+    isConcurrencySafe: () => true,
     async execute(input: unknown) {
       const args = (input ?? {}) as {
         query?: string
@@ -173,6 +174,7 @@ export function makeLitResolveOaTool(runtime: HarvestRuntime) {
         return [{ type: 'text', text: lines.join('\n') }]
       },
     },
+    isConcurrencySafe: () => true,
     async execute(input: unknown) {
       const args = (input ?? {}) as { items?: unknown; dois?: unknown }
       const items: OaItem[] = []
@@ -245,6 +247,7 @@ export function makeLitSufficiencyTool() {
         return [{ type: 'text', text: lines.join('\n') }]
       },
     },
+    isConcurrencySafe: () => true,
     async execute(input: unknown) {
       const args = (input ?? {}) as {
         topic?: string
@@ -354,6 +357,7 @@ export function makeLitHarvestRunTool(runtime: HarvestRuntime) {
         return [{ type: 'text', text: lines.join('\n') }]
       },
     },
+    isConcurrencySafe: (input) => (input as { persist?: boolean } | undefined)?.persist === false,
     async execute(input: unknown) {
       const args = (input ?? {}) as {
         topic?: string

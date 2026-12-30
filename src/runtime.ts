@@ -385,9 +385,9 @@ export class HarvestRuntime {
 
   private async writeFile(record: HarvestRunRecord, bytes: string): Promise<string> {
     const directory = path.join(this.config.root, 'runs')
-    await mkdir(directory, { recursive: true })
+    await mkdir(directory, { recursive: true, mode: 0o700 })
     const file = path.join(directory, `${record.runId}.json`)
-    await writeFile(file, bytes, 'utf8')
+    await writeFile(file, bytes, { encoding: 'utf8', mode: 0o600 })
     return file
   }
 }

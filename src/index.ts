@@ -76,20 +76,36 @@ export function apply(ctx: Context, config: ConfigShape): void {
     return
   }
   const service = ctx.get('researchEvidence') as EvidencePort | undefined
-  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+  const fiberSignal = fiber?.signal
+  if (fiber?.isDisposed || fiberSignal?.aborted) return
   const client = fiberSignal
     ? createHttpClient({
         timeoutMs: resolved.timeoutMs,
         minIntervalMs: resolved.minIntervalMs,
         retries: resolved.retries,
         userAgent: resolved.userAgent,
-        fetchImpl: (input, init) => {
-          const signal = init?.signal
-            ? (typeof AbortSignal !== 'undefined' && typeof AbortSignal.any === 'function'
-                ? AbortSignal.any([init.signal, fiberSignal])
-                : fiberSignal)
-            : fiberSignal
-          return globalThis.fetch(input, { ...init, signal })
+        fetchImpl: async (input, init) => {
+          if (!init?.signal) {
+            return globalThis.fetch(input, { ...init, signal: fiberSignal })
+          }
+          const controller = new AbortController()
+          const onInitAbort = () => controller.abort(init.signal?.reason)
+          const onFiberAbort = () => controller.abort(fiberSignal.reason)
+          if (init.signal.aborted) {
+            controller.abort(init.signal.reason)
+          } else if (fiberSignal.aborted) {
+            controller.abort(fiberSignal.reason)
+          } else {
+            init.signal.addEventListener('abort', onInitAbort, { once: true })
+            fiberSignal.addEventListener('abort', onFiberAbort, { once: true })
+          }
+          try {
+            return await globalThis.fetch(input, { ...init, signal: controller.signal })
+          } finally {
+            init.signal.removeEventListener('abort', onInitAbort)
+            fiberSignal.removeEventListener('abort', onFiberAbort)
+          }
         },
       })
     : undefined
