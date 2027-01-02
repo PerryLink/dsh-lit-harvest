@@ -1,66 +1,97 @@
 # dsh-lit-harvest
 
-[![npm version](https://img.shields.io/npm/v/dsh-lit-harvest?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-lit-harvest)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-lit-harvest?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-lit-harvest?ref=badge)
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-[简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+**Deterministic multi-source literature harvesting across OpenAlex, Crossref, arXiv, and Europe PMC — with Unpaywall OA links, sufficiency gap analysis, and REP v1 run records.**
 
-**Deterministic multi-source literature harvesting for DeepSeek Harness across OpenAlex, Crossref, arXiv, and Europe PMC, with Unpaywall open-access resolution, quota and subtopic sufficiency checks, explicit gap queries, and bounded REP v1 run records.**
+![dsh-lit-harvest real tool-result card in DeepSeek Harness Web UI](docs/assets/dsh-lit-harvest-tool-card-2026-12-13.png)
 
-<!-- automd:compat -->
-> Compatibility: DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · License `Apache-2.0`
-<!-- /automd:compat -->
+### Try This First
 
-> Community plugin maintained by PerryLink (not affiliated with DeepSeek).
+> Use `lit_search` to harvest recent papers on retrieval-augmented generation across OpenAlex and arXiv, then check coverage gaps with `lit_sufficiency`.
+
+## Overview
+
+`dsh-lit-harvest` fans out literature searches across **OpenAlex**, **Crossref**, **arXiv**, and **Europe PMC** in a single deterministic call, deduplicates hits by DOI, arXiv ID, and normalized title, resolves open-access PDF links via **Unpaywall**, evaluates quota and lexical subtopic sufficiency (including CJK unigrams and bigrams), and records a bounded **REP v1** harvest run.
+
+Every hit carries its source, source ID, `fetchedAt` timestamp, and query; per-source errors are surfaced explicitly rather than turned into empty result sets.
 
 ## Quick Start
 
-1. Install in your DSH profile:
+Install into your DeepSeek Harness profile:
 
 ```bash
 dsh plugin --profile <name> add dsh-lit-harvest
 ```
 
-2. Verify the plugin is mounted:
+Configure a `mailto` contact address for polite-pool access and Unpaywall DOI lookups:
 
-```bash
-# macOS / Linux
-dsh --profile <name> --dump-config | grep -A4 'perrylink-lit-harvest'
-# Windows PowerShell
-dsh --profile <name> --dump-config | Select-String 'perrylink-lit-harvest' -Context 0,4
+```yaml
+mailto: you@example.org
 ```
 
-3. Uninstall anytime:
+Try a first prompt in chat: `Use lit_search to harvest recent papers on "retrieval augmented generation" across OpenAlex and arXiv, then check coverage gaps with lit_sufficiency` (use `lit_resolve_oa` for OA PDFs or `lit_harvest_run` for multi-round harvesting).
 
-```bash
-dsh plugin --profile <name> remove dsh-lit-harvest
-```
+## Core Capabilities
 
-### Try this first after install
+- **Multi-Source Fan-Out & Deduplication (`lit_search`)**: Queries OpenAlex, Crossref, arXiv, and Europe PMC, deduplicating by DOI → arXiv ID → normalized title and merging metadata and OA links.
+- **Open-Access Link Resolution (`lit_resolve_oa`)**: Retains existing provider PDF URLs and queries Unpaywall for DOIs (returning a typed `MAILTO_REQUIRED` error if `mailto` is unset).
+- **Deterministic Sufficiency & Gap Analysis (`lit_sufficiency`)**: Evaluates core/total paper quotas and lexical subtopic coverage (supporting CJK unigrams + bigrams), returning `gaps[]` and deterministic `nextQueries[]`.
+- **Bounded Harvest Loop (`lit_harvest_run`)**: Runs `search → sufficiency → nextQueries` until quotas and subtopics are satisfied or `maxRounds` is reached, persisting one deterministic run snapshot (`sha256(topic, subtopics, queries, paper identifiers)[:16]`).
 
-> Use dsh-lit-harvest to run a quick dry-run check on my current workspace and summarize the results.
+## How It Works
 
-### Install from DSH Desktop Marketplace
+![dsh-lit-harvest search and sufficiency pipeline](docs/assets/dsh-lit-harvest-flow-v5-light.svg)
 
-Browse all PerryLink plugins inside DSH Desktop: **Marketplace -> Sources -> Add Source -> paste** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **-> Select**. Installation still goes through npm identity verification and your confirmation.
+1. `lit_search` queries only the five allowlisted API hosts with explicit timeouts, per-host throttling, and no redirects.
+2. Merged records are evaluated by `lit_sufficiency` against configured `minCore`, `minTotal`, and subtopic lists.
+3. `lit_harvest_run` iterates gap-driven queries up to `maxRounds` and saves the run record to `ctx.researchEvidence` (or `.lit-harvest/runs/<runId>.json` when standalone).
 
-## Capabilities
+## Commands, Tools & UI
 
-- **Declared Capabilities**: `tools:register`
-- **DSH 0.4.0-rc.1 Ready**: Uses Cordis 4.x lifecycle management, cancellation propagation, and strict schema validation.
+| Tool | Purpose |
+| --- | --- |
+| `lit_search` | Searches OpenAlex, Crossref, arXiv, and Europe PMC, deduplicating and merging hits |
+| `lit_resolve_oa` | Resolves open-access PDF links via provider metadata and Unpaywall |
+| `lit_sufficiency` | Checks core/total quotas and lexical subtopic coverage, returning gaps and next queries |
+| `lit_harvest_run` | Executes a bounded multi-round harvest loop and persists a deterministic REP run record |
 
-## Permissions & Security Boundary
+## Configuration
 
-- **Declared Capabilities**: `tools:register`
-- **Local-First Execution**: Runs inside your local DeepSeek Harness runtime with zero telemetry sent to PerryLink.
-- **Compatibility**: DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`, Node.js `>=24.9.0 <25 || >=26.13.1`.
+All allowed upstream endpoints, polite-pool `mailto` rules, rate limits, and quota defaults are documented in [docs/configuration.md](docs/configuration.md).
+
+## Security Boundaries, Permissions & Known Limitations
+
+- **Strict host allowlist**: Connects only to `api.openalex.org`, `api.crossref.org`, `export.arxiv.org`, `www.ebi.ac.uk`, and `api.unpaywall.org`; refuses HTTP redirects and serializes requests per host.
+- **No LLM relevance scoring, scraping, or paywall bypass**: Sufficiency checks are purely lexical and recomputable; only provider-exposed OA links are returned.
+- **Delegated responsibilities**: Use `dsh-doc-anchor` for full-text parsing, `dsh-source-cnki` for CNKI exports, and `dsh-retraction-watch` for retraction screening.
+
+## Compatibility
+
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` (`0.4.1-alpha.1` PTC default mode compatible) · Node.js `^24.22.3 || >=26.13.1` · OS: Windows / macOS / Linux · License: Apache-2.0
+
+## Extensions & Advanced Usage
+
+- **Pair with `dsh-sr-ledger` and `dsh-cite-verify`**: Feed harvested paper lists into `dsh-sr-ledger` for PRISMA screening or verify DOIs via `dsh-cite-verify`.
+
+## FAQ
+
+**Why did `lit_resolve_oa` return `MAILTO_REQUIRED`?**
+Unpaywall requires a valid contact email in the request query; configure `mailto` in your plugin settings to enable Unpaywall lookups.
+
+**Does rerunning the same harvest produce a duplicate run ID?**
+No. The run ID is computed deterministically from `sha256(topic, subtopics, queries, paper identifiers)[:16]`.
+
+## Ecosystem & Interoperability
+
+`dsh-lit-harvest` integrates with `dsh-research-core`, `dsh-doc-anchor`, `dsh-sr-ledger`, `dsh-source-cnki`, and `dsh-retraction-watch`. See the live PerryLink plugin roster in [docs/family.md](docs/family.md).
 
 ## Development & License
 
 ```bash
 pnpm install
 pnpm test
+pnpm build
 ```
 
-Released under the Apache-2.0 License.
+Licensed under the [Apache-2.0 License](LICENSE). Community plugin, not affiliated with DeepSeek.
